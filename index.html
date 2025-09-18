@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Bear & Chocolate Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff0000, #0000ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    img.top-img, img.bottom-img {
+      width: 150px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      margin: 20px;
+      transition: transform 0.3s;
+    }
+    img.top-img:hover, img.bottom-img:hover {
+      transform: scale(1.05);
+    }
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+      padding: 30px 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: fadeInUp 1s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      width: 220px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 16px;
+      outline: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(90deg, crimson, darkred);
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #e60026, #990000);
+    }
+    .hidden { display: none; }
+    
+    /* กล่องข้อความเลื่อน */
+    .message-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      height: 70px;
+      margin: 20px 0;
+    }
+    .message {
+      position: absolute;
+      white-space: nowrap;
+      font-size: 36px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ffdddd, #ffe680, #ddffdd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideText 12s linear infinite;
+    }
+    @keyframes slideText {
+      from { left: -100%; }
+      to { left: 100%; }
+    }
+
+    .name-display {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+  <!-- รูปหมีด้านบน -->
+  <img src="https://images.unsplash.com/photo-1615193297109-1d5c54b393ca?auto=format&fit=crop&w=500&q=80" alt="bear" class="top-img">
+
+  <!-- กล่องล็อกอิน -->
+  <div class="card" id="loginBox">
+    <h2>ชื่ออะไร ?</h2>
+    <input type="text" id="username" placeholder="กรอกชื่อของคุณ...">
+    <br>
+    <button onclick="checkName()">เข้าสู่ระบบ</button>
+  </div>
+
+  <!-- หน้าข้างใน -->
+  <div id="insideBox" class="hidden">
+    <img src="https://images.unsplash.com/photo-1615193297109-1d5c54b393ca?auto=format&fit=crop&w=500&q=80" alt="bear" class="top-img">
+    <div class="message-box">
+      <p class="message">ขอโทษที่ทำตัวไม่ดีนะะ</p>
+    </div>
+    <p class="name-display" id="showName"></p>
+    <img src="https://images.unsplash.com/photo-1589308078055-918dc2d1b555?auto=format&fit=crop&w=500&q=80" alt="chocolate" class="bottom-img">
+  </div>
+
+  <script>
+    function checkName() {
+      const badwords = ["ควย","เหี้ย","สัส"];
+      const name = document.getElementById("username").value.trim();
+
+      // ตรวจคำหยาบ
+      for (let w of badwords) {
+        if (name.includes(w)) {
+          alert("ชื่อไม่เหมาะสม! คุณถูกแบน!");
+          window.location.href = "https://google.com"; 
+          return;
+        }
+      }
+
+      if (name === "") {
+        alert("กรุณากรอกชื่อก่อน!");
+        return;
+      }
+
+      // เก็บชื่อ
+      localStorage.setItem("userName", name);
+
+      // สลับหน้า
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("insideBox").classList.remove("hidden");
+
+      // โชว์ชื่อ
+      document.getElementById("showName").textContent = "คุณกรอกชื่อว่า: " + name;
+    }
+  </script>
+</body>
+</html>
